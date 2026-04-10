@@ -3,7 +3,8 @@
 # Permite também agrupar, contar e analisar a frequência dos IPs
 # Formador: António Pereira
 
-
+require 'net/http'
+require 'json'
 =begin
 # Ler o conteúdo do ficheiro de log e guardar numa variável     File.open
 text = File.open('access.log').read             # ideal para ficheiros  pequenos o medianos carga  tudo na memoria permite text.scan
@@ -160,7 +161,6 @@ ips_unicos.first(15).each do |ip|  # limitar para não ficar lento
 end
 
 
-  
 
 
 =begin
