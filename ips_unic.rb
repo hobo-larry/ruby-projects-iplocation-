@@ -34,7 +34,7 @@ end
 # -------------------------
 # LISTAGEM INICIAL
 # -------------------------
-
+=begin
 puts "\nLista de IP's:"
 puts ips   # Mostra todas as IPs encontradas (incluindo repetidas)
 puts
@@ -42,9 +42,10 @@ puts
 print "Total de ocorrências de IP's: "
 puts ips.count
 puts
+=end
 
 
-=begin
+
 
 # -------------------------
 # FUNÇÃO PARA IDENTIFICAR IPs INTERNOS
@@ -63,7 +64,7 @@ end
 
 # Remover IPs internos (privados  10.x.x.x    192.168.x.x    172.16.x.x até 172.31.x.x),   mantendo apenas IPs externos
 ips_externos = ips.reject { |ip| ip_interno?(ip) }
-
+=begin
 puts "\nLista de IP's externas:"
 puts ips_externos   # Mostra IPs externas (podem repetir)
 puts
@@ -71,6 +72,7 @@ puts
 print "Total de ocorrências de IP's externas: "
 puts ips_externos.count
 puts
+=end
 
 
 # -------------------------
@@ -105,7 +107,7 @@ end
 puts "\nFicheiro 'ips_unicos.txt' criado com sucesso!"
 
 
-
+=begin
 
 
 # ------------------------- # -------------------------
