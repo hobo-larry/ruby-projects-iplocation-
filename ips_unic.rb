@@ -16,7 +16,7 @@ ips = text.scan(/\b(?:25[0-5]|2[0-4]\d|1\d{2}|[1-9]?\d)(?:\.(?:25[0-5]|2[0-4]\d|
 #ips = text.scan(/\b(?:\d{1,3}\.){3}\d{1,3}\b/)
  
 =end 
-
+require 'resolv'
 
 # Array para guardar IPs
 ips = []
@@ -107,7 +107,6 @@ end
 puts "\nFicheiro 'ips_unicos.txt' criado com sucesso!"
 
 
-=begin
 
 
 # ------------------------- # -------------------------
@@ -119,7 +118,7 @@ puts "\nFicheiro 'ips_unicos.txt' criado com sucesso!"
 ips_unicos = File.readlines('ips_unicos.txt', chomp: true)
 
 # Ler ficheiro de blacklist
-ips_blacklist = File.readlines('ipnegras.txt', chomp: true)
+ips_blacklist = File.readlines('blacklist.txt', chomp: true)
 
 puts "\nA verificar IPs na blacklist...\n\n"
 
@@ -127,13 +126,14 @@ encontrado = false
 
 ips_unicos.each do |ip|
   if ips_blacklist.include?(ip)
-    puts " *** ALERTA: IP suspeito encontrado -> #{ip}   *** "
+    
+    puts " ### ALERTA: IP suspeito encontrado : #{ip}   ### "
     encontrado = true
   end
 end
 
 unless encontrado
-  puts "✔ Nenhum IP da blacklist foi encontrado."
+  puts " Nenhum IP da blacklist foi encontrado."
 end
 
 
@@ -141,13 +141,29 @@ end
 
 
 
- 
+ # -------------------------
+# HOSTNAMES (DNS reverso)
+# -------------------------
+puts "\n Hostname:"
+
+def resolver_hostname(ip)
+  Resolv.getname(ip)
+rescue
+  "Desconhecido"
+end
+
+hostnames = {}
+
+ips_unicos.first(15).each do |ip|  # limitar para não ficar lento
+  hostnames[ip] = resolver_hostname(ip)
+  puts "#{ip} -> #{hostnames[ip]}"
+end
 
 
-=begin   Para  testar a seguir a Actividade pautada   descomentar  tirar o =Begin e testar 
+  
 
 
-
+=begin
 
 # -------------------------
 # AGRUPAMENTO E ANÁLISE
@@ -189,5 +205,5 @@ puts "IP's ordenados do mais frequente para o menos frequente:"
 ordenado_por_frequencia.each do |ip, count|
   puts "#{ip}: #{count}"
 end
-
 =end
+
