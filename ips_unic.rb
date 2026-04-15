@@ -18,6 +18,7 @@ ips = text.scan(/\b(?:25[0-5]|2[0-4]\d|1\d{2}|[1-9]?\d)(?:\.(?:25[0-5]|2[0-4]\d|
  
 =end 
 require 'resolv'
+require 'geocoder'
 
 # Array para guardar IPs
 ips = []
@@ -154,13 +155,94 @@ rescue
 end
 
 hostnames = {}
-
+paises = {
+  "Portugal" => "PT",
+  "Espanha" => "ES",
+  "França" => "FR",
+  "Alemanha" => "DE",
+  "Reino Unido" => "GB",
+  "Estados Unidos" => "US",
+  "Brasil" => "BR",
+  "Canadá" => "CA",
+  "China" => "CN",
+  "Japão" => "JP",
+  "Índia" => "IN",
+  "Rússia" => "RU"
+}
+=begin
 ips_unicos.first(15).each do |ip|  # limitar para não ficar lento
   hostnames[ip] = resolver_hostname(ip)
   puts "#{ip} -> #{hostnames[ip]}"
 end
+ips_unicos = File.readlines('ips_unicos.txt', chomp: true)
+ 
+puts "\nVerificação de países (IPs externas)...\n\n"
+ 
+ips_unicos.each do |ip|
+ 
+  resultados = Geocoder.search(ip)
+ 
+  if resultados.any?
+    localizacao = resultados.first
+    pais = localizacao.country
+    cidade = localizacao.city
+    nome = paises[pais]
 
+    puts "#{ip} -> #{nome} (#{cidade})"
 
+    # Mostrar informação
+    
+    
+ 
+  else
+    puts "#{ip} -> localização desconhecida"
+  end
+end
+
+=end
+# -------------------------
+# FREQUÊNCIA
+# -------------------------
+frequencias = ips_externos.tally
+
+# Top 10 IPs
+puts "\n Top 10 IPs mais ativos:"
+top10 = frequencias.sort_by { |_, count| -count }.first(10)
+
+top10.each do |ip, count|
+  puts "#{ip} -> #{count} acessos"
+end
+def geolocalizar_ip(ip)
+  url = URI("http://ip-api.com/json/#{ip}")
+
+  begin
+    response = Net::HTTP.get(url)
+    data = JSON.parse(response)
+
+    if data["status"] == "success"
+      return {
+        pais: data["country"],
+        cidade: data["city"],
+        isp: data["isp"]
+      }
+    else
+      return { pais: "Desconhecido", cidade: "-", isp: "-" }
+    end
+  rescue
+    return { pais: "Erro", cidade: "-", isp: "-" }
+  end
+end
+puts "\n Top 10 IPs com geolocalização:\n"
+
+top10.each do |ip, count|
+  geo = geolocalizar_ip(ip)
+
+  puts "#{ip} -> #{count} acessos"
+  puts "   País: #{geo[:pais]} | Cidade: #{geo[:cidade]} | ISP: #{geo[:isp]}"
+  puts
+end
+
+  
 
 
 =begin
