@@ -1,0 +1,17 @@
+Aviso de compras suspeitas
+
+Linha 25: 36.152.44.95 - China - Nanjing
+Log: 2026-03-30 10:43:30 COMPRA produto_22 36.152.44.95   # China
+--------------------------------------
+Linha 58: Compra múltipla rápida - 8.8.8.8 - Estados Unidos - Mountain View
+Log: 2026-03-30 12:00:50 COMPRA produto_02 8.8.8.8
+--------------------------------------
+Linha 62: 36.152.44.95 - China - Nanjing
+Log: 2026-03-30 12:10:30 COMPRA produto_33 36.152.44.95   # China
+--------------------------------------
+Linha 65: 185.45.12.34 - RO - Bucharest
+Log: 2026-03-30 12:15:40 COMPRA produto_77 185.45.12.34   # Rússia
+--------------------------------------
+Linha 68: 91.108.4.55 - NL - Amsterdam
+Log: 2026-03-30 12:20:50 COMPRA produto_88 91.108.4.55   # Rússia
+--------------------------------------
